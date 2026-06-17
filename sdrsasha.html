@@ -1,0 +1,201 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Секретный доступ</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#container{
+    text-align:center;
+}
+
+#ascii{
+    white-space:pre;
+    font-size:8px;
+    line-height:8px;
+    text-shadow:0 0 8px #00ff88;
+}
+
+#menu{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .8s ease;
+    margin-top:20px;
+}
+
+#menu.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.title{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#8affc4;
+    margin-bottom:20px;
+}
+
+input{
+    width:260px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#111;
+    color:white;
+    font-size:18px;
+    outline:none;
+}
+
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:10px;
+    margin-left:10px;
+    cursor:pointer;
+    font-size:18px;
+    background:#00ff88;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00ff88;
+}
+
+#bsod{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0078D7;
+    color:white;
+    z-index:9999;
+    padding:60px;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.face{
+    font-size:120px;
+}
+
+.bsod-text{
+    font-size:26px;
+    line-height:1.6;
+    margin-top:30px;
+    max-width:1200px;
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+
+<pre id="ascii"></pre>
+
+<div id="menu">
+    <div class="title">🔒 СЕКРЕТНЫЙ ДОСТУП</div>
+    <div class="subtitle">Введите пароль для продолжения</div>
+
+    <input id="pass" type="password" placeholder="Пароль">
+    <button onclick="check()">Открыть</button>
+</div>
+
+</div>
+
+<div id="bsod">
+    <div class="face">:(</div>
+
+    <div class="bsod-text">
+        С днём рождения, Александр!<br><br>
+
+        Желаю тебе крепкого хп, хорошего лака и чтобы всегда сбывались твои мечты!<br><br>
+
+        Чтобы в Расте всегда клановую нычку находил.<br><br>
+
+        Чтобы в Тундре за раунд по 100к экспы выносил.<br><br>
+
+        Чтобы в ГД инпут-лага вообще не было, а в КС регало без утюга за тридевять земель.<br><br>
+
+        Пусть вообще всё в жизни будет гуд и чиназес, ну и... чтобы по жопе не били! С праздником!
+    </div>
+</div>
+
+<script>
+
+const logo = `
+██╗  ██╗███████╗██████╗  ██████╗
+╚██╗██╔╝██╔════╝██╔══██╗██╔═══██╗
+ ╚███╔╝ █████╗  ██████╔╝██║   ██║
+ ██╔██╗ ██╔══╝  ██╔══██╗██║   ██║
+██╔╝ ██╗███████╗██║  ██║╚██████╔╝
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝
+
+ACCESS TERMINAL v1.0
+`;
+
+const target = document.getElementById("ascii");
+
+let i = 0;
+
+function typeLogo(){
+    if(i < logo.length){
+        target.textContent += logo[i];
+        i++;
+        setTimeout(typeLogo, 8);
+    }else{
+        document.getElementById("menu").classList.add("show");
+    }
+}
+
+window.onload = typeLogo;
+
+async function fullscreen(){
+    try{
+        if(document.documentElement.requestFullscreen){
+            await document.documentElement.requestFullscreen();
+        }
+    }catch(e){}
+}
+
+async function check(){
+
+    const pass = document.getElementById("pass").value;
+
+    if(pass === "4928"){
+
+        await fullscreen();
+
+        document.getElementById("container").style.display = "none";
+        document.getElementById("bsod").style.display = "block";
+
+    }else{
+        alert("Неверный пароль");
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
